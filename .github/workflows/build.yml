@@ -1,0 +1,46 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: profit-tools-model
+            package: profit-tools-model
+            working-directory: packages/profit-tools-model
+          - name: profit-tools-core-api
+            package: profit-tools-core-api
+            working-directory: packages/profit-tools-core-api
+          - name: profit-tools-web-services
+            package: profit-tools-web-services
+            working-directory: applications/profit-tools-web-services
+          - name: profit-tools-web-extensions
+            package: profit-tools-web-extensions
+            working-directory: applications/profit-tools-web-extensions
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: uv sync --package ${{ matrix.package }} --dev
+
+      - name: Build
+        run: uv build --package ${{ matrix.package }}
+
+      - name: Test
+        working-directory: ${{ matrix.working-directory }}
+        run: uv run bolt ut

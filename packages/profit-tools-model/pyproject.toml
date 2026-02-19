@@ -1,0 +1,26 @@
+[project]
+name = "profit-tools-model"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Isaac Rodriguez", email = "isaac_rodriguez@live.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+profit-tools-model = "profit_tools_model:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "bolt-ta>=0.4.1",
+    "pytest>=9.0.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
